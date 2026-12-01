@@ -15,29 +15,23 @@ body.dashMobile section.dashCategory div.row.divider:first-of-type {
 }
 
 body.dashMobile section:first-of-type table.mobileitem {
-    margin-top: 0;
+    margin-top: -20px;
 }
 
 body.dashMobile table.mobileitem {
     width: 100%;
     padding: 0;
     margin-top: 10px;
-    display: block;
-}
-
-body.dashMobile table.mobileitem > thead {
-	display: block;
-	width: 100%;
+    /*box-shadow: 0px 0px 10px 2px rgba(0, 0, 0, 0.2);*/
+	border-radius: 5px;
 }
 
 body.dashMobile table.mobileitem > thead > tr {
-	background: none;
+    background: none;
 }
 
 body.dashMobile table.mobileitem > thead > tr > th:first-of-type {
-	min-width: 0;
-	font-size: 9pt;
-    padding: 8px;
+    flex-grow: 1;
 }
 
 body.dashMobile table.mobileitem th {
@@ -66,7 +60,8 @@ body.dashMobile table.mobileitem td {
     flex-grow: 1;
     flex-shrink: 1;
     align-items: center;
-    border: none;
+    width:200px;
+    border-color:none;
 }
 
 body.dashMobile table.mobileitem td:last-child {
@@ -126,46 +121,9 @@ body.dashMobile table.mobileitem td.status {
     flex-shrink: 1;
     text-align: end;
 	overflow: auto;
-	width: auto;
+	width: 50px;
 }
-/* Mobile Utility */
-@media (max-width: 767px) {
-	body.dashMobile #dashUtility table.mobileitem,
-	body.dashMobile #dashUtility table.mobileitem > tbody {
-		display: block;
-		width: 100%;
-		max-width: 100%;
-		min-width: 0;
-		box-sizing: border-box;
-	}
 
-	body.dashMobile #dashUtility table.mobileitem > tbody > tr {
-		display: flex;
-		flex-direction: row;
-		flex-wrap: wrap;
-		justify-content: space-between;
-		width: 100%;
-		max-width: 100%;
-		min-width: 0;
-		height: auto;
-		box-sizing: border-box;
-	}
-
-	body.dashMobile #dashUtility table.mobileitem > tbody > tr > td {
-		width: auto;
-		max-width: 100%;
-		min-width: 0;
-		height: auto;
-		flex: 0 1 auto;
-		box-sizing: border-box;
-	}
-
-	body.dashMobile #dashUtility table.mobileitem > tbody > tr > td#status {
-		margin-left: auto;
-		justify-content: flex-end;
-		text-align: right;
-	}
-}
 body.dashMobile table.mobileitem .status > span > span {
     margin-right: 7px;
 }
@@ -220,10 +178,9 @@ body.dashMobile table.mobileitem .selectorlevels {
 }
 
 body.dashMobile table.mobileitem .selectorlevels > select {
-    padding: 0;
-	font-size: 10pt;
-	width: 100%;
-	overflow: hidden;
+	padding: 5px;
+    font-size: 10pt;
+    font-weight: normal !important;
 }
 /* type */
 .item #type {
@@ -245,162 +202,33 @@ body.dashMobile table.mobileitem .selectorlevels > select {
   height: 0 !important;
   display: none !important;
 }
-/* Domoticz 2026 - Mobile Dashboard */
-.dashboardMobile .mobileitem tbody tr {
-	height: auto !important;
+
+
+/* Mobile Alert layout */
+#holder tr:has(td#status img[src*="Alert48"]) {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
 }
 
-.dashboardMobile .mobileitem td#status {
-	white-space: normal !important;
-	height: auto !important;
-}
-/* Domoticz 2026 - Mobile selector layout */
-@media (max-width: 767px) {
-	.dashboardMobile .mobileitem tbody tr:has(td#status span[ng-repeat] ~ span[ng-repeat]) {
-		display: flex;
-		flex-direction: column;
-		height: auto !important;
-	}
-
-	.dashboardMobile .mobileitem tbody tr:has(td#status span[ng-repeat] ~ span[ng-repeat]) td#name {
-		display: block;
-		box-sizing: border-box;
-		width: 100%;
-		max-width: 100%;
-		white-space: nowrap;
-		overflow: hidden;
-		text-overflow: ellipsis;
-	}
-
-	.dashboardMobile .mobileitem tbody tr:has(td#status span[ng-repeat] ~ span[ng-repeat]) td#status {
-		display: block;
-		box-sizing: border-box;
-		width: 100%;
-		max-width: none;
-		white-space: normal !important;
-		text-align: right;
-		height: auto !important;
-	}
-}
-@media (max-width: 767px) {
-	.dashboardMobile .mobileitem td#status span[ng-repeat] {
-		display: inline-block;
-		margin: 0 !important;
-		padding: 0 !important;
-	}
-
-	.dashboardMobile .mobileitem td#status span[ng-repeat] button {
-		margin: 0 !important;
-	}
-}
-@media (max-width: 767px) {
-	.dashboardMobile .mobileitem tbody tr:has(td#status span[ng-repeat] ~ span[ng-repeat]) {
-		min-width: 0;
-	}
-
-	.dashboardMobile .mobileitem tbody tr:has(td#status span[ng-repeat] ~ span[ng-repeat]) td#name {
-		width: 80%;
-		max-width: 80%;
-		min-width: 0;
-		box-sizing: border-box;
-		overflow: hidden;
-		white-space: nowrap;
-		text-overflow: ellipsis;
-	}
-}
-body.dashMobile table.mobileitem thead th a {
-	display: none !important;
-}
-/* Domoticz 2026 - Mobile header width */
-.dashboardMobile table.mobileitem thead tr {
-	box-sizing: border-box;
-	width: 100%;
-	min-width: 0;
+#holder tr:has(td#status img[src*="Alert48"]) > td#name,
+#holder tr:has(td#status img[src*="Alert48"]) > td#status {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    text-align: left !important;
 }
 
-.dashboardMobile table.mobileitem thead th {
-	box-sizing: border-box;
-	min-width: 0;
-	max-width: 100%;
-}
-@media screen and (max-width: 768px) {
-
-	table.mobileitem td#status .btn {
-		background: #eee !important;
-		background-image: none !important;
-		color: #00759f !important;
-		border: none !important;
-		border-radius: 0 !important;
-		box-shadow: none !important;
-		font-size: 9pt !important;
-		padding: 5px 10px !important;
-		margin: 0 !important;
-	}
-
-	table.mobileitem td#status .btn.btn-info,
-	table.mobileitem td#status .btn.btn-off-active {
-		background: #00759f !important;
-		color: #fff !important;
-	}
-
-	table.mobileitem td#status .btn:hover {
-		background: #005f82 !important;
-	}
-	#tbFiltRooms {
-		margin-right: 0;
-		float: left !important;
-	}
-	#tbFiltRooms SELECT {
-		width: 90px !important;
-		margin-bottom: 2px;
-	}
-	#tbTimeSun {
-		width: 190px;
-		display: inline-block;
-		margin-left: 10px;
-	}
-	#tbFilters {
-	margin-right: 0;
-	width: min-content !important;
-	}
-	#holder .row dzweatherwidget, #holder .row dztemperaturewidget, #holder .row .span4, #holder .row .tile, #holder .row .item, #holder .row .item section, #holder .row .item table[id^="item"], #holder .row .item table[id^="item"] > tbody, #holder .row .item table[id^="item"] > tbody > tr {
-		width: 100% !important;
-	}
-}
-body.dashMobile table.mobileitem tr:has(.selectorlevels-mobile-wrap) {
-	display: flex !important;
-	flex-direction: column !important;
-	align-items: stretch !important;
-	height: auto !important;
+#holder tr:has(td#status img[src*="Alert48"]) > td#name {
+    border-bottom: none !important;
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
 }
 
-body.dashMobile table.mobileitem tr:has(.selectorlevels-mobile-wrap) td#name {
-	display: block !important;
-	width: 100% !important;
-	max-width: 100% !important;
-	box-sizing: border-box !important;
-	white-space: normal !important;
-	padding: 10px !important;
-}
-
-body.dashMobile table.mobileitem tr:has(.selectorlevels-mobile-wrap) td#status {
-	display: block !important;
-	width: 100% !important;
-	max-width: 100% !important;
-	box-sizing: border-box !important;
-	padding: 0 15px 15px !important;
-	text-align: left !important;
-}
-
-body.dashMobile table.mobileitem .selectorlevels-mobile-wrap {
-	display: block !important;
-	width: 100% !important;
-}
-
-body.dashMobile table.mobileitem select.selectorlevels-mobile {
-	display: block !important;
-	width: 100% !important;
-	max-width: 100% !important;
-	box-sizing: border-box !important;
-	margin: 0 !important;
+#holder tr:has(td#status img[src*="Alert48"]) > td#status {
+    border-top: none !important;
+    margin-top: 0 !important;
+    padding-top: 4px !important;
+    white-space: normal !important;
+    overflow-wrap: break-word !important;
 }
