@@ -220,10 +220,11 @@ body.dashMobile table.mobileitem .selectorlevels {
 }
 
 body.dashMobile table.mobileitem .selectorlevels > select {
-    padding: 0;
+    padding: 5px;
 	font-size: 10pt;
 	width: 100%;
 	overflow: hidden;
+	font-weight: normal !important;
 }
 /* type */
 .item #type {
@@ -404,24 +405,38 @@ body.dashMobile table.mobileitem select.selectorlevels-mobile {
 	box-sizing: border-box !important;
 	margin: 0 !important;
 }
+
 /* Device names and status values */
 #holder td#name.name,
 #holder td#status.status {
     color: #e5e9ef !important;
 }
 
-/* Status text wrapping */
-#holder td#status.status {
-    min-width: 0 !important;
-    max-width: 100% !important;
-    white-space: normal !important;
-    overflow-wrap: anywhere !important;
-    box-sizing: border-box !important;
+/* Mobile Alert layout */
+#holder tr:has(td#status img[src*="Alert48"]) {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
 }
 
-/* Text and Alert content */
-#holder td#status.status > span {
-    max-width: 100%;
-    white-space: normal;
-    overflow-wrap: anywhere;
+#holder tr:has(td#status img[src*="Alert48"]) > td#name,
+#holder tr:has(td#status img[src*="Alert48"]) > td#status {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    text-align: left !important;
+}
+
+#holder tr:has(td#status img[src*="Alert48"]) > td#name {
+    border-bottom: none !important;
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+#holder tr:has(td#status img[src*="Alert48"]) > td#status {
+    border-top: none !important;
+    margin-top: 0 !important;
+    padding-top: 4px !important;
+    white-space: normal !important;
+    overflow-wrap: break-word !important;
 }
