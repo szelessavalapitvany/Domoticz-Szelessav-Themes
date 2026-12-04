@@ -401,7 +401,6 @@ div.bannercontent .row.divider {
     margin: 0;
     padding: 0;
 }
-
 #holder .row .item table[id^="item"] > tbody > tr,
 #settings .row-fluid > div {
 	background-position: 0px 0px;
@@ -455,6 +454,8 @@ div.bannercontent .row.divider {
 
 #holder .row .item table[id^="item"] > tbody > tr {
     display: grid;
+	width: 100%;
+    box-sizing: border-box;
 }
 
 #holder .row .span4 table[id^="item"] > tbody > tr {
@@ -2062,14 +2063,15 @@ html.szelessav-firmware #canvas-login + .glass-container .login-logo {
 }
 
 @media (min-width: 900px) {
-	#holder #dashcontent > section.dashCategory > .row {
-		display: grid;
+	.row {
+		display: grid !important;
 		grid-template-columns: repeat(3, minmax(0, 1fr));
 		gap: 10px;
+		margin: 0 !important;
 	}
 
-	#holder #dashcontent > section.dashCategory > .row::before,
-	#holder #dashcontent > section.dashCategory > .row::after {
+	.row::before,
+	.row::after {
 		display: none;
 	}
 
@@ -2092,12 +2094,6 @@ html.szelessav-firmware #canvas-login + .glass-container .login-logo {
 		#00769c 30px,
 		transparent 30px
 	);
-}
-
-#lightcontent .item.span4, #utilitycontent .item.span4 {
-	margin-left: 8px !important;
-	margin-right: 8px !important;
-	margin-bottom: 8px !important;
 }
 
 .itemBlock .options .fa-star {
@@ -2404,8 +2400,6 @@ span[style*="color:#fff"][style*="font-weight:bold"] {
 .nav-tabs > li.active > a:hover,
 .nav-tabs > li.active > a:focus {
 	color: #1a1a1a !important;
-	background: transparent !important;
-	background-image: none !important;
 	box-shadow: none !important;
 }
 #restorecontent .glass-card {
