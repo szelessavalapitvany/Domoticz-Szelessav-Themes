@@ -355,8 +355,8 @@ div.bannercontent .row.divider {
     display: grid;
     grid-auto-columns: auto;
     grid-auto-rows: 1fr;
-    grid-gap: 15px;
-    gap: 15px;
+    grid-gap: 10px;
+    gap: 10px;
     justify-items: stretch;
     align-items: stretch;
 }
@@ -456,6 +456,8 @@ div.bannercontent .row.divider {
 
 #holder .row .item table[id^="item"] > tbody > tr {
     display: grid;
+	width: 100%;
+    box-sizing: border-box;
 }
 
 #holder .row .span4 table[id^="item"] > tbody > tr {
@@ -2056,21 +2058,16 @@ html.szelessav-firmware #canvas-login + .glass-container .login-logo {
 	line-height: 24px;
 }
 
-#holder #dashcontent > section.dashCategory > .row {
-	gap: 12px;
-	margin: 0;
-	padding: 0;
-}
-
 @media (min-width: 900px) {
-	#holder #dashcontent > section.dashCategory > .row {
-		display: grid;
+	.row {
+		display: grid !important;
 		grid-template-columns: repeat(3, minmax(0, 1fr));
 		gap: 10px;
+		margin: 0 !important;
 	}
 
-	#holder #dashcontent > section.dashCategory > .row::before,
-	#holder #dashcontent > section.dashCategory > .row::after {
+	.row::before,
+	.row::after {
 		display: none;
 	}
 
@@ -2095,12 +2092,6 @@ html.szelessav-firmware #canvas-login + .glass-container .login-logo {
 	);
 }
 
-#lightcontent .item.span4, #utilitycontent .item.span4 {
-	margin-left: 8px !important;
-	margin-right: 8px !important;
-	margin-bottom: 8px !important;
-}
-
 .itemBlock .options .fa-star {
 	display: none !important;
 }
@@ -2115,7 +2106,6 @@ span[style*="color:#fff"][style*="font-weight:bold"] {
 #itemtabledoubleicon .dz-blind-glyph {
 	display: none !important;
 }
-
 #logcontent,
 #notificationcontent {
 	max-width: 1100px;
@@ -2480,8 +2470,6 @@ body, .bannercontent, #main-view, #holder {
 .nav-tabs > li.active > a:hover,
 .nav-tabs > li.active > a:focus {
 	color: #e6e9ee !important;
-	background: transparent !important;
-	background-image: none !important;
 }
 .page-content-container,
 #restorecontent .glass-card {
@@ -2532,9 +2520,6 @@ input[type="email"], input[type="password"], textarea, select {
 #settings .row-fluid > div {
 	background-color: #252c36;
 	border-color: #495462;
-}
-.item.itemBlock {
-	border: 1px solid #495462 !important;
 }
 #holder #dashcontent .movable {
 	height: auto !important;
