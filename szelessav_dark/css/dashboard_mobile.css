@@ -404,6 +404,9 @@ body.dashMobile table.mobileitem select.selectorlevels-mobile {
 	max-width: 100% !important;
 	box-sizing: border-box !important;
 	margin: 0 !important;
+	border: 0;
+    padding: 5px;
+    background-color: gray;
 }
 
 /* Device names and status values */
