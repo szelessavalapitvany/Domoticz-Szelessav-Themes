@@ -9,7 +9,7 @@
 @import url("css/floorplan.css");
 @import url("css/animate.css");
 
-/* Mobile sidebar navigation | Mobil oldalsó navigáció */
+/* Mobile sidebar navigation | Mobil oldalsÃ³ navigÃ¡ciÃ³ */
 @import url("css/sidemenu.css") screen and (max-width: 979px);
 
 /* ionicons */
@@ -2381,7 +2381,7 @@ span[style*="color:#fff"][style*="font-weight:bold"] {
 	background: #fff !important;
 	color: #1a1a1a !important;
 }
-/* Setup almenü hover és aktív állapot */
+/* Setup almenÃ¼ hover Ã©s aktÃ­v Ã¡llapot */
 .nav-tabs > li > a:hover,
 .nav-tabs > li > a:focus,
 .nav-tabs > li.active > a,
@@ -2477,4 +2477,10 @@ textarea {
 }
 .etext {
   fill: #000!important;
+}
+a.btnstyle3[ng-click*="toggleAdvancedCharts"] {
+    position: relative !important;
+    z-index: 100 !important;
+    float: none !important;
+    display: inline-block !important;
 }
