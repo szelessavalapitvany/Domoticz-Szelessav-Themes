@@ -1954,6 +1954,11 @@ html:not(.szelessav-firmware) .brand h2 {
 	box-shadow: none;
 }
 
+#canvas-login + .glass-container input.glass-input::placeholder {
+    color: #777;
+    opacity: 1;
+}
+
 #canvas-login + .glass-container input.glass-input:focus {
 	border-bottom-color: #00759f;
 	outline: none;
