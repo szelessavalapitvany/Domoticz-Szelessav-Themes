@@ -28,7 +28,7 @@ function setAllDevicesFeatures() {
     };
 
     /* Browse all items to apply themes features and styles */
-    $("#main-view .item").each(function() {
+    $("#main-view .item, #holder .item").each(function() {
         /* Set idx on tr, for easy retrieval */
         let idx = $(this).parent().attr('id');
         if (typeof idx === "undefined") {
