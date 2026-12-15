@@ -2489,3 +2489,8 @@ a.btnstyle3[ng-click*="toggleAdvancedCharts"] {
     float: none !important;
     display: inline-block !important;
 }
+.itemBlock tr:not(:has(> td#img2)) > td#status {
+    grid-column: 2 / 7;
+    min-width: 0;
+    width: 100%;
+}
