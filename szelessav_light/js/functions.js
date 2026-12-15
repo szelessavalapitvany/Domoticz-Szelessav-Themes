@@ -292,13 +292,13 @@ function szelessavWatchDeviceIcons() {
 	window.szelessavIconObserver = new MutationObserver(function() {
 		updateIcons();
 
-		if (window.location.hash.toLowerCase().includes('dashboard')) {
-			const cards = document.querySelectorAll('#dashcontent .item').length;
-			const processed = document.querySelectorAll('#dashcontent .item #timeago').length;
+		const container = window.location.hash.toLowerCase().includes('dashboard')
+			? '#dashcontent'
+			: '#main-view';
 
-			if (cards > 0 && processed < cards) {
-				setAllDevicesFeatures();
-			}
+		if ($(container + ' .item tr:not([data-idx])').length > 0) {
+			setAllDevicesFeatures();
+			setAllDevicesIconsStatus();
 		}
 	});
 
