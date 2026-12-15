@@ -9,7 +9,7 @@
 @import url("css/floorplan.css");
 @import url("css/animate.css");
 
-/* Mobile sidebar navigation | Mobil oldalsó navigáció */
+/* Mobile sidebar navigation | Mobil oldalsÃ³ navigÃ¡ciÃ³ */
 @import url("css/sidemenu.css") screen and (max-width: 979px);
 
 /* ionicons */
@@ -2388,7 +2388,7 @@ span[style*="color:#fff"][style*="font-weight:bold"] {
 	background: #252c36 !important;
 	color: #e6e9ee !important;
 }
-/* Setup almenü hover és aktív állapot */
+/* Setup almenÃ¼ hover Ã©s aktÃ­v Ã¡llapot */
 .nav-tabs > li > a:hover,
 .nav-tabs > li > a:focus,
 .nav-tabs > li.active > a,
@@ -2601,4 +2601,9 @@ tr.odd {
 	transform: none !important;
 	text-align: center !important;
 	white-space: normal !important;
+}
+.itemBlock tr:not(:has(> td#img2)) > td#status {
+    grid-column: 2 / 7;
+    min-width: 0;
+    width: 100%;
 }
