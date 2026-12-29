@@ -180,15 +180,6 @@ button, input {
     border-bottom: none;
 }
 
-/* Remove domoticz item search */
-#tbFiltSearch {
-    display: none;
-}
-
-#search {
-display: none;
-}
-
 #search i {
     font-size: 30px;
     line-height: 30px;
