@@ -37,7 +37,6 @@ function init_theme() {
             $scope = angular.element(document.body).injector().get('$rootScope');
 
             $scope.$on('device_update', function (event, data) {
-                searchFunction();
                 if (data.Type === "Light/Switch") {
                     if (theme.features.icon_image.enabled === true) {
                         /* We have to delay it a few otherwise it's get overwritten by standard icon */
@@ -108,7 +107,6 @@ function init_theme() {
         enableThemeFeatures();
         locationHashChanged();
         setLogo();
-        setSearch();
         setDevicesNativeSelectorForMobile();
         $(document).ajaxSuccess(ajaxSuccessCallback);
 
