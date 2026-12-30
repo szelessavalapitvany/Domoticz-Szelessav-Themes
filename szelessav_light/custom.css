@@ -333,15 +333,15 @@ div#floorplancontent {
     height: 87%;
 }
 
-div.bannercontent .row.divider:before,
-div.bannercontent .row.divider:after,
+div.bannercontent :is(.row.divider, :where(.devicesListFiltered) > .divider):before,
+div.bannercontent :is(.row.divider, :where(.devicesListFiltered) > .divider):after,
 div.clearfix {
     display: none;
 }
 
 /*need to change this for all media screen...*/
 @media (max-width: 800px) {
-    div.bannercontent .row.divider {
+    div.bannercontent :is(.row.divider, :where(.devicesListFiltered) > .divider) {
         grid-template-columns: repeat(1,1fr);
     }
 
@@ -349,38 +349,38 @@ div.clearfix {
         max-width: 100% !important;
     }
 
-    #holder .row .span4 table[id^="item"] > tbody > tr {
+    #holder :is(.row, :where(.devicesListFiltered) > .divider) .span4 table[id^="item"] > tbody > tr {
         row-gap: 2px !important;
     }
 }
 
 @media (min-width: 801px) and (max-width: 1199px) {
-    div.bannercontent .row.divider {
+    div.bannercontent :is(.row.divider, :where(.devicesListFiltered) > .divider) {
         grid-template-columns: repeat(2,1fr);
     }
 }
 
 @media (min-width: 1200px) {
-    div.bannercontent .row.divider {
+    div.bannercontent :is(.row.divider, :where(.devicesListFiltered) > .divider) {
         grid-template-columns: repeat(3,1fr);
     }
 }
 
-#holder .row dzweatherwidget,
-#holder .row dztemperaturewidget,
-#holder .row .span4,
-#holder .row .tile,
-#holder .row .item,
-#holder .row .item section,
-#holder .row .item table[id^="item"],
-#holder .row .item table[id^="item"] > tbody,
-#holder .row .item table[id^="item"] > tbody > tr {
+#holder :is(.row, :where(.devicesListFiltered) > .divider) dzweatherwidget,
+#holder :is(.row, :where(.devicesListFiltered) > .divider) dztemperaturewidget,
+#holder :is(.row, :where(.devicesListFiltered) > .divider) .span4,
+#holder :is(.row, :where(.devicesListFiltered) > .divider) .tile,
+#holder :is(.row, :where(.devicesListFiltered) > .divider) .item,
+#holder :is(.row, :where(.devicesListFiltered) > .divider) .item section,
+#holder :is(.row, :where(.devicesListFiltered) > .divider) .item table[id^="item"],
+#holder :is(.row, :where(.devicesListFiltered) > .divider) .item table[id^="item"] > tbody,
+#holder :is(.row, :where(.devicesListFiltered) > .divider) .item table[id^="item"] > tbody > tr {
     position: relative;
     display: block;
     margin: 0;
     padding: 0;
 }
-#holder .row .item table[id^="item"] > tbody > tr,
+#holder :is(.row, :where(.devicesListFiltered) > .divider) .item table[id^="item"] > tbody > tr,
 #settings .row-fluid > div {
 	background-position: 0px 0px;
 	background-repeat: repeat-x;
@@ -426,18 +426,18 @@ div.clearfix {
 #itemtablesmalldoubleicon td.input {
     display: block;
 }
-#holder .row .item table[id^="item"] > tbody > tr:hover,
+#holder :is(.row, :where(.devicesListFiltered) > .divider) .item table[id^="item"] > tbody > tr:hover,
 #settings .row-fluid > div:hover {
     box-shadow: 0px 0px 0px 0px #00759f;
 }
 
-#holder .row .item table[id^="item"] > tbody > tr {
+#holder :is(.row, :where(.devicesListFiltered) > .divider) .item table[id^="item"] > tbody > tr {
     display: grid;
 	width: 100%;
     box-sizing: border-box;
 }
 
-#holder .row .span4 table[id^="item"] > tbody > tr {
+#holder :is(.row, :where(.devicesListFiltered) > .divider) .span4 table[id^="item"] > tbody > tr {
     grid-template-rows: 30px minmax(58px,1fr) minmax(0,20px);
     grid-template-columns: 58px 48px minmax(0,.7fr) minmax(0,1fr) 25px 15px;
     grid-gap: 10px;
@@ -448,8 +448,8 @@ div.clearfix {
     'favorite lastupdate lastupdate lastupdate tools tools';
 }
 
-#holder .row .span4 table[id="itemtabletrippleicon"] > tbody > tr,
-#holder .row .span4 table[id="itemtablesmalltrippleicon"] > tbody > tr {
+#holder :is(.row, :where(.devicesListFiltered) > .divider) .span4 table[id="itemtabletrippleicon"] > tbody > tr,
+#holder :is(.row, :where(.devicesListFiltered) > .divider) .span4 table[id="itemtablesmalltrippleicon"] > tbody > tr {
     grid-template-areas: 'name name bigtext bigtext bigtext options'
     'img img2 img3 status status status'
     'favorite lastupdate lastupdate lastupdate tools tools';
@@ -2047,15 +2047,15 @@ html.szelessav-firmware #canvas-login + .glass-container .login-logo {
 }
 
 @media (min-width: 900px) {
-	.row {
+	:is(.row, :where(.devicesListFiltered) > .divider) {
 		display: grid !important;
 		grid-template-columns: repeat(3, minmax(0, 1fr));
 		gap: 10px;
 		margin: 0 !important;
 	}
 
-	.row::before,
-	.row::after {
+	:is(.row, :where(.devicesListFiltered) > .divider)::before,
+	:is(.row, :where(.devicesListFiltered) > .divider)::after {
 		display: none;
 	}
 
@@ -2473,12 +2473,6 @@ textarea {
 }
 .etext {
   fill: #000!important;
-}
-a.btnstyle3[ng-click*="toggleAdvancedCharts"] {
-    position: relative !important;
-    z-index: 100 !important;
-    float: none !important;
-    display: inline-block !important;
 }
 .itemBlock tr:not(:has(> td#img2)) > td#status {
     grid-column: 2 / 7;
